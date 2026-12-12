@@ -1,3 +1,6 @@
 *.ini
 *.tx
 
+# Renderer texture caches (Karma .rat, RenderMan txmake .tex)
+*.rat
+*.tex
