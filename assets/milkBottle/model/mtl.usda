@@ -234,19 +234,19 @@ over "__root"
 
             def Shader "mtlxrange1"
             {
-                uniform token info:id = "ND_range_vector3FA"
-                vector3f inputs:in.connect = </__root/mtl/bottle_mtlx/height_tx.outputs:out>
-                vector3f outputs:out
+                uniform token info:id = "ND_range_float"
+                float inputs:in.connect = </__root/mtl/bottle_mtlx/height_tx.outputs:out>
+                float outputs:out
             }
 
             def Shader "height_tx"
             {
-                uniform token info:id = "ND_image_color3"
+                uniform token info:id = "ND_image_float"
                 asset inputs:file = @./components/tex/2k/png/height_1001.png@ (
                     colorSpace = "Raw"
                 )
                 float2 inputs:texcoord.connect = </__root/mtl/bottle_mtlx/mtlxtexcoord1.outputs:out>
-                color3f outputs:out
+                float outputs:out
             }
 
             def Shader "mtlxstandard_preview" (
