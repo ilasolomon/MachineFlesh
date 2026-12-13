@@ -776,11 +776,12 @@ over "__root"
         )
         {
             token outputs:kma:volume.connect = </__root/mtl/smoke_mtlx/mtlxvolume1.outputs:out>
+            token outputs:mtlx:volume.connect = </__root/mtl/smoke_mtlx/mtlxvolume1.outputs:out>
 
             def Shader "mtlxvolume1"
             {
                 uniform token info:id = "ND_volume"
-                string inputs:vdf.connect = </__root/mtl/smoke_mtlx/mtlxanisotropic_vdf1.outputs:out>
+                token inputs:vdf.connect = </__root/mtl/smoke_mtlx/mtlxanisotropic_vdf1.outputs:out>
                 token outputs:out
             }
 
@@ -788,7 +789,7 @@ over "__root"
             {
                 uniform token info:id = "ND_anisotropic_vdf"
                 vector3f inputs:absorption.connect = </__root/mtl/smoke_mtlx/mtlxmultiply1.outputs:out>
-                float inputs:anisotropy.connect = </__root/mtl/smoke_mtlx/vol_density.outputs:out>
+                float inputs:anisotropy = 0
                 vector3f inputs:scattering.connect = </__root/mtl/smoke_mtlx/mtlxmultiply2.outputs:out>
                 token outputs:out
             }
