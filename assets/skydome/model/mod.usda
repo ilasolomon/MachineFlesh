@@ -22,9 +22,6 @@ def "__root" (
         over "mesh"
         {
             float3[] extent = [(-4999.9995, -5000, -4924.039), (5000, 5000, 4924.039)]
-            string primvars:karma:object:rendervisibility = "primary" (
-                interpolation = "constant"
-            )
             token subdivisionScheme = "catmullClark"
         }
     }
