@@ -158,10 +158,6 @@ def Xform "cameras"
         float fStop = 0
         float horizontalAperture = 0.35
         float horizontalApertureOffset = 0
-        asset houdini:backgroundimage = @@
-        asset houdini:foregroundimage = @@
-        float houdini:guidescale = 1
-        bool houdini:inviewermenu = 1
         token projection = "perspective"
         double shutter:close = 0.25
         double shutter:open = -0.25

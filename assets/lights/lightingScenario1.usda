@@ -15,8 +15,6 @@ def Xform "lights"
     )
     {
         custom rel filters = None
-        float houdini:guidescale = 1
-        bool houdini:inviewermenu = 0
         color3f inputs:color = (1, 1, 1)
         float inputs:diffuse = 1
         bool inputs:enableColorTemperature = 0

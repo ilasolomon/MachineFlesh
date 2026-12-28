@@ -138,11 +138,7 @@ over "__root"
                 token outputs:out
             }
 
-            def Shader "mtlxstandard_preview" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_preview"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 float inputs:clearcoatRoughness = 0.1

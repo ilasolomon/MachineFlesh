@@ -31,7 +31,7 @@ over "__root"
                 uniform token info:id = "UsdUVTexture"
                 asset inputs:file = @./components/tex/1k/png/color_<UDIM>.png@
                 float2 inputs:st.connect = </__root/mtl/usdpreviewmaterial/usdprimvarreader1.outputs:result>
-                vector3f outputs:rgb
+                float3 outputs:rgb
             }
 
             def Shader "usdprimvarreader1"
@@ -111,7 +111,7 @@ over "__root"
                     }
                 )
                 float inputs:metalness.connect = </__root/mtl/mf_mtlx/mtlxseparate3c1.outputs:outr>
-                vector3f inputs:normal.connect = </__root/mtl/mf_mtlx/mtlxnormalmap1.outputs:out>
+                float3 inputs:normal.connect = </__root/mtl/mf_mtlx/mtlxnormalmap1.outputs:out>
                 float inputs:specular (
                     customData = {
                         dictionary HoudiniPreviewTags = {
@@ -203,8 +203,8 @@ over "__root"
             def Shader "mtlxnormalmap1"
             {
                 uniform token info:id = "ND_normalmap_vector2"
-                vector3f inputs:in.connect = </__root/mtl/mf_mtlx/normal_tx.outputs:out>
-                vector3f outputs:out
+                float3 inputs:in.connect = </__root/mtl/mf_mtlx/normal_tx.outputs:out>
+                float3 outputs:out
             }
 
             def Shader "normal_tx"
@@ -212,7 +212,7 @@ over "__root"
                 uniform token info:id = "ND_image_vector3"
                 asset inputs:file = @./components/tex/1k/exr/normal_<UDIM>.exr@
                 float2 inputs:texcoord.connect = </__root/mtl/mf_mtlx/mtlxtexcoord1.outputs:out>
-                vector3f outputs:out
+                float3 outputs:out
             }
 
             def Shader "mtlxdisplacement"
@@ -245,11 +245,7 @@ over "__root"
                 color3f outputs:out
             }
 
-            def Shader "mtlxstandard_preview" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_preview"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 float inputs:clearcoatRoughness = 0.1
@@ -260,23 +256,15 @@ over "__root"
                 token outputs:surface
             }
 
-            def Shader "mtlxstandard_preview_uv" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_preview_uv"
             {
                 uniform token info:id = "UsdPrimvarReader_float2"
                 float2 inputs:fallback = (0, 0)
-                token inputs:varname = "st"
+                string inputs:varname = "st"
                 float2 outputs:result
             }
 
-            def Shader "mtlxstandard_preview_texture_diffuseColor" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_preview_texture_diffuseColor"
             {
                 uniform token info:id = "UsdUVTexture"
                 asset inputs:file = @./components/tex/1k/exr/color_<UDIM>.exr@
@@ -352,7 +340,7 @@ over "__root"
                         }
                     }
                 )
-                vector3f inputs:normal.connect = </__root/mtl/eye_mtlx/mtlxnormalmap1.outputs:out>
+                float3 inputs:normal.connect = </__root/mtl/eye_mtlx/mtlxnormalmap1.outputs:out>
                 float inputs:specular (
                     customData = {
                         dictionary HoudiniPreviewTags = {
@@ -429,8 +417,8 @@ over "__root"
             def Shader "mtlxnormalmap1"
             {
                 uniform token info:id = "ND_normalmap_vector2"
-                vector3f inputs:in.connect = </__root/mtl/eye_mtlx/normal_tx.outputs:out>
-                vector3f outputs:out
+                float3 inputs:in.connect = </__root/mtl/eye_mtlx/normal_tx.outputs:out>
+                float3 outputs:out
             }
 
             def Shader "normal_tx"
@@ -438,14 +426,10 @@ over "__root"
                 uniform token info:id = "ND_image_vector3"
                 asset inputs:file = @./components/tex/eye/normal_1001.png@
                 float2 inputs:texcoord.connect = </__root/mtl/eye_mtlx/mtlxtexcoord1.outputs:out>
-                vector3f outputs:out
+                float3 outputs:out
             }
 
-            def Shader "mtlxstandard_preview" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_preview"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 float inputs:clearcoatRoughness = 0.1
@@ -456,23 +440,15 @@ over "__root"
                 token outputs:surface
             }
 
-            def Shader "mtlxstandard_preview_uv" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_preview_uv"
             {
                 uniform token info:id = "UsdPrimvarReader_float2"
                 float2 inputs:fallback = (0, 0)
-                token inputs:varname = "st"
+                string inputs:varname = "st"
                 float2 outputs:result
             }
 
-            def Shader "mtlxstandard_preview_texture_diffuseColor" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_preview_texture_diffuseColor"
             {
                 uniform token info:id = "UsdUVTexture"
                 asset inputs:file = @./components/tex/eye/color_1001.png@
@@ -590,11 +566,7 @@ over "__root"
                 token outputs:out
             }
 
-            def Shader "mtlxstandard_surface1_preview" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_surface1_preview"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 float inputs:clearcoatRoughness = 0.1
@@ -731,11 +703,7 @@ over "__root"
                 float2 outputs:out
             }
 
-            def Shader "mtlxstandard_preview" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_preview"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 float inputs:clearcoatRoughness = 0.1
@@ -746,23 +714,15 @@ over "__root"
                 token outputs:surface
             }
 
-            def Shader "mtlxstandard_preview_uv" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_preview_uv"
             {
                 uniform token info:id = "UsdPrimvarReader_float2"
                 float2 inputs:fallback = (0, 0)
-                token inputs:varname = "st"
+                string inputs:varname = "st"
                 float2 outputs:result
             }
 
-            def Shader "mtlxstandard_preview_texture_diffuseColor" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_preview_texture_diffuseColor"
             {
                 uniform token info:id = "UsdUVTexture"
                 asset inputs:file = @./components/tex/1k/png/color_<UDIM>.png@
@@ -775,7 +735,6 @@ over "__root"
             prepend inherits = </__class_mtl__/smoke_mtlx>
         )
         {
-            token outputs:kma:volume.connect = </__root/mtl/smoke_mtlx/mtlxvolume1.outputs:out>
             token outputs:mtlx:volume.connect = </__root/mtl/smoke_mtlx/mtlxvolume1.outputs:out>
 
             def Shader "mtlxvolume1"
@@ -788,25 +747,25 @@ over "__root"
             def Shader "mtlxanisotropic_vdf1"
             {
                 uniform token info:id = "ND_anisotropic_vdf"
-                vector3f inputs:absorption.connect = </__root/mtl/smoke_mtlx/mtlxmultiply1.outputs:out>
+                float3 inputs:absorption.connect = </__root/mtl/smoke_mtlx/mtlxmultiply1.outputs:out>
                 float inputs:anisotropy = 0
-                vector3f inputs:scattering.connect = </__root/mtl/smoke_mtlx/mtlxmultiply2.outputs:out>
+                float3 inputs:scattering.connect = </__root/mtl/smoke_mtlx/mtlxmultiply2.outputs:out>
                 token outputs:out
             }
 
             def Shader "mtlxmultiply1"
             {
                 uniform token info:id = "ND_multiply_vector3FA"
-                vector3f inputs:in1.connect = </__root/mtl/smoke_mtlx/mtlxconvert1.outputs:out>
+                float3 inputs:in1.connect = </__root/mtl/smoke_mtlx/mtlxconvert1.outputs:out>
                 float inputs:in2.connect = </__root/mtl/smoke_mtlx/mtlxpower1.outputs:out>
-                vector3f outputs:out
+                float3 outputs:out
             }
 
             def Shader "mtlxconvert1"
             {
                 uniform token info:id = "ND_convert_color3_vector3"
                 color3f inputs:in.connect = </__root/mtl/smoke_mtlx/mtlxconstant1.outputs:out>
-                vector3f outputs:out
+                float3 outputs:out
             }
 
             def Shader "mtlxconstant1"
@@ -835,9 +794,9 @@ over "__root"
             def Shader "mtlxmultiply2"
             {
                 uniform token info:id = "ND_multiply_vector3FA"
-                vector3f inputs:in1.connect = </__root/mtl/smoke_mtlx/mtlxconvert1.outputs:out>
+                float3 inputs:in1.connect = </__root/mtl/smoke_mtlx/mtlxconvert1.outputs:out>
                 float inputs:in2.connect = </__root/mtl/smoke_mtlx/mtlxpower1.outputs:out>
-                vector3f outputs:out
+                float3 outputs:out
             }
         }
     }

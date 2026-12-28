@@ -134,7 +134,7 @@ over "__root"
                 color3f inputs:subsurface_color.connect = </__root/mtl/grassCluster_mtlx/mtlxconstant1.outputs:out>
                 color3f inputs:subsurface_radius = (-4.6057012e-12, 0.4971552, -4.6057012e-12)
                 color3f inputs:subsurface_radius.connect = </__root/mtl/grassCluster_mtlx/mtlxconstant1.outputs:out>
-                int inputs:thin_walled = 1
+                bool inputs:thin_walled = 1
                 float inputs:transmission (
                     customData = {
                         dictionary HoudiniPreviewTags = {
@@ -153,11 +153,7 @@ over "__root"
                 color3f outputs:out
             }
 
-            def Shader "mtlxstandard_preview" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_preview"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 float inputs:clearcoatRoughness = 0.1

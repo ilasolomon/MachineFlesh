@@ -35,7 +35,7 @@ over "__root"
                 asset inputs:file = @./components/tex/2k/png/color_1001.png@
                 token inputs:sourceColorSpace = "sRGB"
                 float2 inputs:st.connect = </__root/mtl/usdpreviewmaterial/usdprimvarreader1.outputs:result>
-                vector3f outputs:rgb
+                float3 outputs:rgb
             }
 
             def Shader "usdprimvarreader1"

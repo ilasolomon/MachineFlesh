@@ -136,11 +136,7 @@ over "__root"
                 token outputs:out
             }
 
-            def Shader "mtlxstandard_preview" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_preview"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 float inputs:clearcoatRoughness = 0.1
@@ -262,11 +258,7 @@ over "__root"
                 token outputs:out
             }
 
-            def Shader "mtlxstandard_preview" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_preview"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 float inputs:clearcoatRoughness = 0.1
@@ -379,7 +371,7 @@ over "__root"
                 float inputs:subsurface = 1
                 color3f inputs:subsurface_color = (0.13718145, 0.2898998, 0.079982385)
                 color3f inputs:subsurface_radius = (0.14020485, 0.297, 0.085306264)
-                int inputs:thin_walled = 1
+                bool inputs:thin_walled = 1
                 float inputs:transmission (
                     customData = {
                         dictionary HoudiniPreviewTags = {
@@ -391,11 +383,7 @@ over "__root"
                 token outputs:out
             }
 
-            def Shader "mtlxstandard_preview" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_preview"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 float inputs:clearcoatRoughness = 0.1
@@ -508,7 +496,7 @@ over "__root"
                 float inputs:subsurface = 1
                 color3f inputs:subsurface_color = (0.47400635, 0.76212496, 0.1316644)
                 color3f inputs:subsurface_radius = (0.47400635, 0.76212496, 0.1316644)
-                int inputs:thin_walled = 1
+                bool inputs:thin_walled = 1
                 float inputs:transmission (
                     customData = {
                         dictionary HoudiniPreviewTags = {
@@ -521,11 +509,7 @@ over "__root"
                 token outputs:out
             }
 
-            def Shader "mtlxstandard_preview" (
-                customData = {
-                    bool HoudiniIsAutoCreatedShader = 1
-                }
-            )
+            def Shader "mtlxstandard_preview"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 float inputs:clearcoatRoughness = 0.1
